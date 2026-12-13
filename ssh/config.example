@@ -1,0 +1,27 @@
+# Copy to ~/.ssh/config (chmod 600 ~/.ssh/config) and fill in host IPs/keys.
+
+Host github.com
+    HostName github.com
+    User git
+    IdentityFile ~/.ssh/github
+    IdentitiesOnly yes
+
+# Example homelab entries:
+# Host router
+#     HostName 192.168.50.1
+#     User nabhan
+#     Port 22
+#     IdentityFile ~/.ssh/homelab
+#     IdentitiesOnly yes
+#
+# Host dev
+#     HostName 192.168.50.6
+#     User nabhan
+#     Port 22
+#     IdentityFile ~/.ssh/homelab
+#     IdentitiesOnly yes
+
+Host *
+    AddKeysToAgent yes
+    # Uncomment on macOS:
+    # UseKeychain yes

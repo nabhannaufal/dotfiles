@@ -1,0 +1,19 @@
+# CLI tools & Zsh plugins
+brew "bat"
+brew "eza"
+brew "fd"
+brew "fnm"
+brew "fzf"
+brew "ripgrep"
+brew "starship"
+brew "uv"
+brew "zoxide"
+brew "zsh-autosuggestions"
+brew "zsh-syntax-highlighting"
+
+# Fonts & macOS apps
+cask "font-maple-mono-nf"
+cask "ghostty"
+cask "keka"
+cask "stats"
+cask "visual-studio-code"

@@ -1,0 +1,15 @@
+[user]
+	name = Nabhan
+	email = nabhannaufal@gmail.com
+
+[init]
+	defaultBranch = main
+
+[core]
+	autocrlf = input
+
+[push]
+	autoSetupRemote = true
+
+[fetch]
+	prune = true

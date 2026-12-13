@@ -1,0 +1,26 @@
+# --- Theme ---
+theme = maple-dark
+window-colorspace = display-p3
+
+# --- macOS Titlebar & Window ---
+macos-titlebar-style = transparent
+window-padding-color = extend
+window-padding-x = 14
+window-padding-y = 12
+window-padding-balance = true
+window-decoration = true
+
+# --- Font ---
+font-family = Maple Mono NF
+font-size = 14
+
+# --- Cursor & UX ---
+cursor-style = underline
+cursor-style-blink = false
+adjust-cursor-thickness = 3
+mouse-hide-while-typing = true
+confirm-close-surface = true
+macos-option-as-alt = true
+
+# --- Integrations ---
+shell-integration-features = no-cursor,ssh-env,ssh-terminfo

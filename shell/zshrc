@@ -1,0 +1,106 @@
+# --- User environment -------------------------------------------------------
+
+export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+export XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
+export XDG_STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
+export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
+
+typeset -U path
+path=("$HOME/.local/bin" $path)
+
+# --- History ----------------------------------------------------------------
+
+HISTFILE="$XDG_STATE_HOME/zsh/history"
+HISTSIZE=50000
+SAVEHIST=50000
+
+setopt share_history
+setopt hist_ignore_all_dups
+setopt hist_ignore_space
+setopt hist_reduce_blanks
+
+mkdir -p "${HISTFILE:h}"
+
+# --- Node.js runtime (fnm, optional) ----------------------------------------
+
+export FNM_DIR="$XDG_DATA_HOME/fnm"
+if command -v fnm >/dev/null 2>&1; then
+  eval "$(fnm env --use-on-cd --shell zsh)"
+fi
+
+# --- Completion -------------------------------------------------------------
+
+autoload -Uz compinit
+mkdir -p "$XDG_CACHE_HOME/zsh"
+compinit -d "$XDG_CACHE_HOME/zsh/zcompdump"
+
+zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
+
+# --- Plugins (macOS Homebrew & Linux apt) -----------------------------------
+
+for _p in "${HOMEBREW_PREFIX:-/opt/homebrew}/share" /usr/share; do
+  [[ -r "$_p/zsh-autosuggestions/zsh-autosuggestions.zsh" ]] && \
+    autosuggestions="$_p/zsh-autosuggestions/zsh-autosuggestions.zsh"
+  [[ -r "$_p/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]] && \
+    syntax_highlighting="$_p/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+done
+unset _p
+
+[[ -r "$autosuggestions" ]] && source "$autosuggestions"
+
+# --- Tools ------------------------------------------------------------------
+
+command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init zsh)"
+command -v fzf >/dev/null 2>&1 && source <(fzf --zsh)
+
+# --- Keybindings (prefix history, Home/End, Delete, Word Jump) --------------
+
+autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
+zle -N up-line-or-beginning-search
+zle -N down-line-or-beginning-search
+
+bindkey '^[[A' up-line-or-beginning-search
+bindkey '^[[B' down-line-or-beginning-search
+bindkey '^[OA' up-line-or-beginning-search
+bindkey '^[OB' down-line-or-beginning-search
+
+bindkey '^[[3~' delete-char
+bindkey '^[[H' beginning-of-line
+bindkey '^[OH' beginning-of-line
+bindkey '^[[F' end-of-line
+bindkey '^[OF' end-of-line
+bindkey '^[[1;5C' forward-word
+bindkey '^[[1;5D' backward-word
+bindkey '^[[1;3C' forward-word
+bindkey '^[[1;3D' backward-word
+
+# --- Aliases ----------------------------------------------------------------
+
+if command -v eza >/dev/null 2>&1; then
+  alias ls='eza --group-directories-first'
+  alias ll='eza -lah --group-directories-first --git'
+  alias la='eza -a --group-directories-first'
+  alias lt='eza --tree --level=2'
+fi
+
+alias gs='git status'
+alias gd='git diff'
+alias gl='git log --oneline --graph --decorate'
+
+# --- Editors ----------------------------------------------------------------
+
+export EDITOR='nano'
+if command -v code >/dev/null 2>&1; then
+  export VISUAL='code --wait'
+else
+  export VISUAL='nano'
+fi
+
+# --- Prompt -----------------------------------------------------------------
+
+# No starship.toml is tracked: every platform uses the upstream default.
+command -v starship >/dev/null 2>&1 && eval "$(starship init zsh)"
+
+# Syntax highlighting must remain the final sourced plugin.
+[[ -r "$syntax_highlighting" ]] && source "$syntax_highlighting"

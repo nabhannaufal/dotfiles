@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Secrets & private keys (never commit!)
+*.pem
+*.key
+id_*
+!*.example
+ssh/config
+!ssh/config.example
+
+# Backups & logs
+*.bak
+*.log
