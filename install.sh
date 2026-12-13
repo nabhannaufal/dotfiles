@@ -39,6 +39,11 @@ link_file "$DOTFILES_DIR/shell/zshrc" "$HOME/.zshrc"
 link_file "$DOTFILES_DIR/git/config" "$XDG_CONFIG_HOME/git/config"
 link_file "$DOTFILES_DIR/git/ignore" "$XDG_CONFIG_HOME/git/ignore"
 
+# Cross-agent global rules (Antigravity, Codex, Claude Code)
+link_file "$DOTFILES_DIR/agents/AGENTS.md" "$HOME/.gemini/config/GEMINI.md"
+link_file "$DOTFILES_DIR/agents/AGENTS.md" "$HOME/.codex/AGENTS.md"
+link_file "$DOTFILES_DIR/agents/AGENTS.md" "$HOME/.claude/CLAUDE.md"
+
 # macOS-only configs
 if [[ "$OS" == "Darwin" ]]; then
   link_file "$DOTFILES_DIR/shell/zprofile.macos" "$HOME/.zprofile"
