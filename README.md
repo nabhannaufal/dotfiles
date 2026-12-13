@@ -18,8 +18,8 @@ Personal cross-platform dotfiles for **macOS (Apple Silicon)** and **Ubuntu/Linu
 eval "$(/opt/homebrew/bin/brew shellenv zsh)"
 
 # 2. Clone dotfiles & symlink configs
-git clone git@github.com:nabhannaufal/dotfiles.git ~/dotfiles
-cd ~/dotfiles
+git clone git@github.com:nabhannaufal/dotfiles.git ~/Work/dotfiles
+cd ~/Work/dotfiles
 ./install.sh
 
 # 3. Install Homebrew formulae & casks
@@ -59,8 +59,8 @@ sudo apt update && sudo apt install -y \
 curl -sS https://starship.rs/install.sh | sh
 
 # 2. Clone dotfiles & symlink cross-platform configs (~/.zshrc, ~/.config/git/*)
-git clone git@github.com:nabhannaufal/dotfiles.git ~/dotfiles
-cd ~/dotfiles
+git clone git@github.com:nabhannaufal/dotfiles.git ~/Work/dotfiles
+cd ~/Work/dotfiles
 ./install.sh
 ```
 

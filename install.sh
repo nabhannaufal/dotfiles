@@ -17,7 +17,9 @@ link_file() {
   fi
 
   if [[ -e "$dst" || -L "$dst" ]]; then
-    if [[ -f "$dst" && ! -L "$dst" ]] && cmp -s "$src" "$dst"; then
+    if [[ -L "$dst" && ! -e "$dst" ]]; then
+      rm -f "$dst"
+    elif [[ -f "$dst" && ! -L "$dst" ]] && cmp -s "$src" "$dst"; then
       rm -f "$dst"
     else
       local backup="${dst}.bak.$(date +%Y%m%d%H%M%S)"
